@@ -29,7 +29,7 @@ def status_bucket(p):
         return "active"
     if s == "retired":
         return "retired"
-    return "other"  # prospect (육성선수) / unknown
+    return "other"  # prospect / unknown, shown as 미데뷔
 
 
 def main():
@@ -60,6 +60,10 @@ def main():
                 "aStatus": status_bucket(a), "bStatus": status_bucket(b),
                 "aForeign": bool(a.get("is_foreign")), "bForeign": bool(b.get("is_foreign")),
             })
+
+    # Deterministic, alphabetically browsable order -- otherwise rows just
+    # inherit whatever order the API happened to return players in.
+    rows.sort(key=lambda r: (r["a"], r["b"], r["aTeam"] or "", r["bTeam"] or "", r["aId"], r["bId"]))
 
     payload = {
         "meta": {
