@@ -1,4 +1,7 @@
+<!doctype html>
+<html lang="ko">
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>선수 이름 이어붙이기</title>
 <style>
   @font-face {
@@ -207,7 +210,10 @@
     .row { font-size: 14px; padding-left: 16px; }
     .merged { width: 100%; margin-left: 0; margin-top: 4px; }
   }
-  @media (max-width: 420px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 420px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(4) { display: block; }
+  }
 </style>
 
 <div class="wrap">
