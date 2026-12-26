@@ -15,6 +15,14 @@ python3 render.py          # index.html 생성 (template.html + payload.json + �
 `data/players.json`, `assets/pretendard-subset.woff2`는 이미 이 폴더에 포함되어 있으므로,
 데이터를 다시 받을 필요가 없다면 `build_matches.py`와 `render.py`만 다시 실행해도 된다.
 
+화면 문구나 선수 이름에 새 글자가 생기면 `assets/charset.txt`에 추가하고 축약 폰트를 다시 만든다
+(`pip install fonttools brotli` 필요).
+
+```
+pyftsubset assets/PretendardVariable.woff2 --text-file=assets/charset.txt \
+  --layout-features='*' --flavor=woff2 --output-file=assets/pretendard-subset.woff2
+```
+
 ## 파일 구성
 
 - `scrape.py` — 야구나라 `/api/players` 에서 전체 선수 목록 수집
